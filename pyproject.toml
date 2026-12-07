@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bladetwin"
+version = "0.2.0"
+description = "Physics-informed digital twin for fatigue-crack growth in a turbine blade root"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = ["numpy>=1.24", "scipy>=1.11", "pandas>=2.0", "matplotlib>=3.8"]
+
+[project.optional-dependencies]
+full = ["tensorflow>=2.15", "cadquery>=2.4", "gmsh>=4.12", "meshio>=5.3", "pyvista>=0.43"]
+dev = ["pytest>=7.4"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

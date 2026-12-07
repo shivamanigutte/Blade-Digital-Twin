@@ -1,0 +1,8 @@
+-r requirements.txt
+# PINN training
+tensorflow>=2.15
+# CAD, meshing, rendering
+cadquery>=2.4
+gmsh>=4.12
+meshio>=5.3
+pyvista>=0.43
