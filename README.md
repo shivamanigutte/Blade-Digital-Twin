@@ -1,3 +1,7 @@
+[![CI](https://github.com)](https://github.com)
+[![License: MIT](https://shields.io)](LICENSE)
+![Python 3.12+](https://shields.io)
+
 # Blade-root digital twin: tracking a fatigue crack with physics, a neural net and a Kalman filter
 
 Turbine blades crack at the root, where stress piles up around the fillet. This project builds a small
