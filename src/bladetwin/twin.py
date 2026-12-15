@@ -12,7 +12,7 @@ from .digital_twin import BladeDigitalTwin, analytic_growth_model, simulate_sens
 
 
 def simulate_twin(growth_model, stress=cfg.OP_STRESS, fillet_r=cfg.OP_FILLET,
-                  temp_delta=cfg.OP_TEMP, step=1000.0, seed=7, sensor_std=cfg.SENSOR_STD):
+                  temp_delta=cfg.OP_TEMP, step=1000.0, seed=7, sensor_std=cfg.SENSOR_STD, filter_type='ekf'):
     stream = simulate_sensor_stream(stress, fillet_r, temp_delta, step, seed, sensor_std)
     twin = BladeDigitalTwin(growth_model, stress, fillet_r, temp_delta, sensor_std)
     rows = []

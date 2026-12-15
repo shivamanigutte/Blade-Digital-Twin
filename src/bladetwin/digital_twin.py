@@ -18,7 +18,7 @@ import numpy as np
 
 from . import config as cfg
 from . import physics as ph
-from .ekf import CrackStateEKF
+from .ekf import CrackStateEKF, CrackStateUKF
 
 
 def analytic_growth_model(n, stress, fillet_r, temp_delta):
@@ -41,10 +41,10 @@ def status_from_rul(rul, a):
 
 class BladeDigitalTwin:
     def __init__(self, growth_model=analytic_growth_model, stress=cfg.OP_STRESS,
-                 fillet_r=cfg.OP_FILLET, temp_delta=cfg.OP_TEMP, sensor_std=cfg.SENSOR_STD):
+                 fillet_r=cfg.OP_FILLET, temp_delta=cfg.OP_TEMP, sensor_std=cfg.SENSOR_STD, filter_type='ekf'):
         self.growth_model = growth_model
         self.stress, self.fillet_r, self.temp_delta = stress, fillet_r, temp_delta
-        self.ekf = CrackStateEKF(sensor_std=sensor_std)
+        self.ekf = CrackStateUKF(sensor_std=sensor_std) if str(filter_type).lower() == 'ukf' else CrackStateEKF(sensor_std=sensor_std)
         self.last_n = 0.0
         self.history = []
 
