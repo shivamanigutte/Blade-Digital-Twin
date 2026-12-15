@@ -1,5 +1,8 @@
 [![CI](https://github.com)](https://github.com)
 [![License: MIT](https://shields.io)](LICENSE)
+
+> **Interactive Web App:** [Launch the Live Streamlit Digital Twin](https://blade-digital-twin-blatwmuq4m8a28pr9aazq9.streamlit.app) (or run `streamlit run streamlit_app.py` locally) to test root stress, fillet radius, and thermal gradient scenarios in real time.
+
 ![Python 3.12+](https://shields.io)
 
 # Blade-root digital twin: tracking a fatigue crack with physics, a neural net and a Kalman filter
